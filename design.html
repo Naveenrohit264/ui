@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce Home</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f6f6f6;
+        }
+
+        /* ---------------- NAV ---------------- */
+        .nav-link {
+            font-weight: 500;
+            color: #333 !important;
+        }
+
+        .nav-icons i {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .icon-badge {
+            position: absolute;
+            top: -7px;
+            right: -10px;
+            font-size: 12px;
+            background: #ffcc00;
+            padding: 3px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        #search-input {
+            width: 0;
+            opacity: 0;
+            position: absolute;
+            right: 30px;
+            top: -5px;
+            padding: 6px 14px;
+            border-radius: 30px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        /* ---------------- HERO SECTION ---------------- */
+        .hero-section {
+            padding: 80px 0;
+        }
+
+        .hero-title {
+            font-size: 60px;
+            font-weight: 700;
+        }
+
+        .hero-tag {
+            color: gray;
+            letter-spacing: 3px;
+        }
+
+        .shop-btn {
+            background: #004d40;
+            color: #fff;
+            padding: 12px 35px;
+            font-size: 18px;
+            border-radius: 30px;
+            border: none;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            height: 560px;
+        }
+
+        .bg-brush {
+            width: 550px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 40px;
+            opacity: 0.8;
+        }
+
+        .model-img {
+            width: 220px;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .m1 {
+            left: 0;
+        }
+
+        .m2 {
+            left: 35%;
+        }
+
+        .m3 {
+            right: 0;
+        }
+
+        /* ---------------- FEATURES ---------------- */
+        .features-section img {
+            filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.15));
+        }
+
+        /* ---------------- COLLECTION ---------------- */
+        .collection-card {
+            height: 240px;
+            border-radius: 22px;
+            transition: 0.3s;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .girls-collection {
+            background: linear-gradient(90deg, #4cc7ff, #1fa0f3);
+            color: #fff;
+        }
+
+        .men-collection {
+            background: #ffe146;
+            color: #333;
+        }
+
+        .collection-img {
+            width: 150px;
+        }
+
+        /* ---------------- KIDS SALE ---------------- */
+        .kids-sale-banner {
+            background: #fff;
+            border-radius: 25px;
+            padding: 40px;
+            background-image: url('https://i.imgur.com/0bV4QSe.png');
+            background-size: cover;
+        }
+
+        .sale-tag {
+            background: #ffd400;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transform: rotate(-4deg);
+        }
+
+        .kids-img {
+            width: 260px;
+        }
+
+        /* ---------------- NEW ARRIVALS ---------------- */
+        .new-arrivals-title {
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .filter-btn {
+            border: 1px solid #ccc;
+            padding: 8px 25px;
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #ffd400;
+            border-color: #ffd400;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 22px;
+            padding: 18px;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+        }
+
+        .product-img {
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        .badge-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ff6a00;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .badge-new {
+            background: #38c172 !important;
+        }
+
+        .product-actions {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+        }
+
+        .product-actions div {
+            background: white;
+            padding: 8px;
+            border-radius: 50%;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+
+        .arrow-btn {
+            width: 40px;
+            height: 40px;
+            background: #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .arrow-btn:hover {
+            background: #ffd400;
+        }
+
+     /* ---------------- TOP BRAND DEALS ---------------- */
+.brand-deals-section {
+    background: white;
+    border-radius: 22px;
+    padding: 40px;
+    margin-top: 40px;
+}
+
+.brand-title {
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.brand-card {
+    background: #f8f8f8;
+    border-radius: 20px;
+    padding: 25px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.brand-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+}
+
+.brand-logo {
+    width: 100px;
+    height: 55px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    transition: 0.3s;
+}
+
+.brand-card:hover .brand-logo {
+    filter: grayscale(0%);
+}
+
+.brand-discount {
+    font-weight: bold;
+    color: #ff6a00;
+    margin-top: 12px;
+}
+
+
+.reviews-section .arrow-btn {
+    width: 50px;
+    height: 50px;
+    background: #eee;
+    border: none;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reviews-section .arrow-btn:hover {
+    background: #ffd400;
+}
+
+
+.newsletter .send-btn {
+width: 60px;
+height: 60px;
+border-radius: 50%;
+background: #ffd400;
+border: none;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 22px;
+cursor: pointer;
+transition: 0.3s;
+}
+.newsletter .send-btn:hover {
+background: #ffcc00;
+}
+
+
+.newsletter .social-btn {
+width: 45px;
+height: 45px;
+border-radius: 50%;
+border: none;
+margin: 0 8px;
+background: #f0f0f0;
+font-size: 18px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: 0.3s;
+}
+.newsletter .social-btn:hover {
+background: #ffd400;
+}
+
+
+        @media(max-width: 768px) {
+            .hero-image-wrapper {
+                height: auto;
+                text-align: center;
+            }
+
+            .bg-brush,
+            .model-img {
+                position: static;
+                width: 70%;
+                margin: 15px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-white py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4">Fashion <span style="color:#e6b800;">Era</span></a>
+
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Men</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Women</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Kids</a></li>
+                </ul>
+
+                <div class="d-flex nav-icons align-items-center">
+
+                    <div class="position-relative me-3">
+                        <i id="search-icon" class="fa fa-search"></i>
+                        <input id="search-input" type="text" placeholder="Search...">
+                    </div>
+
+                    <div class="position-relative me-3">
+                        <i class="fa fa-shopping-cart"></i>
+                        <span class="icon-badge">3</span>
+                    </div>
+
+                    <div class="position-relative me-3">
+                        <i class="fa fa-heart"></i>
+                        <span class="icon-badge">8</span>
+                    </div>
+
+                    <i class="fa fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+                    <p class="hero-tag">TRENDING COLLECTION</p>
+                    <h1 class="hero-title">Explore Summer<br>Collection</h1>
+                    <button class="shop-btn mt-4">Shop Now</button>
+                </div>
+
+                <div class="col-lg-6 hero-image-wrapper">
+                    <img src="images/hero_image.png" class="bg-brush">
+            
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section py-5">
+        <div class="container">
+            <div class="row text-center g-4">
+
+                <div class="col-6 col-md-3">
+                    <img src="https://i.imgur.com/E0C1vX1.png" width="60">
+                    <h6 class="fw-bold mt-3">Free Shipping</h6>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <img src="https://i.imgur.com/tRTgG5r.png" width="60">
+                    <h6 class="fw-bold mt-3">Gift Voucher</h6>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <img src="https://i.imgur.com/DJpF1p3.png" width="60">
+                    <h6 class="fw-bold mt-3">Quick Payment</h6>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <img src="https://i.imgur.com/xvyc9oV.png" width="60">
+                    <h6 class="fw-bold mt-3">24/7 Support</h6>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="collection-card girls-collection d-flex align-items-center p-4">
+                        <div class="col-7">
+                            <h3 class="fw-bold">Collection<br>For Girls</h3>
+                            <p>Up to <b>40% Off</b></p>
+                            <button class="btn btn-light rounded-pill">Shop Now</button>
+                        </div>
+                        <div class="col-5 text-end">
+                           <img src="images" class="product-img">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="collection-card men-collection d-flex align-items-center p-4">
+                        <div class="col-7">
+                            <h3 class="fw-bold">Collection<br>For Men</h3>
+                            <p>Up to <b>40% Off</b></p>
+                            <button class="btn btn-light rounded-pill">Shop Now</button>
+                        </div>
+                        <div class="col-5 text-end">
+                            <img src="https://i.imgur.com/3WQZpUx.png" class="collection-img">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW ARRIVALS -->
+    <section class="py-5">
+        <div class="container text-center">
+
+            <h1 class="new-arrivals-title">New Arrivals</h1>
+            <p class="text-muted">Check out most promising products bought by our buyers</p>
+
+            <div class="d-flex justify-content-center gap-3 my-4">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Men</button>
+                <button class="filter-btn">Women</button>
+                <button class="filter-btn">Kids</button>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- PRODUCT 1 -->
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <span class="badge-tag">40%</span>
+                            <div class="product-actions">
+                                <div><i class="fa-regular fa-heart"></i></div>
+                                <div><i class="fa fa-bag-shopping"></i></div>
+                                <div><i class="fa fa-eye"></i></div>
+                            </div>
+                            <img src="images/kids_wear.jpg" class="product-img">
+                        </div>
+                        <p class="text-muted mt-2 mb-0">Kids</p>
+                        <h5 class="fw-bold">Yellow T-Shirt</h5>
+                        <p class="text-success fw-bold">$180 <span class="text-muted text-decoration-line-through">$300</span></p>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 2 -->
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <div class="product-actions">
+                                <div><i class="fa-regular fa-heart"></i></div>
+                                <div><i class="fa fa-bag-shopping"></i></div>
+                                <div><i class="fa fa-eye"></i></div>
+                            </div>
+                            <img src="images/ethnic_wear.jpg" class="product-img">
+                        </div>
+                        <p class="text-muted mt-2 mb-0">Women</p>
+                        <h5 class="fw-bold">Ethnic Kurti</h5>
+                        <p class="text-success fw-bold">$220 <span class="text-muted text-decoration-line-through">$250</span></p>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 3 -->
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <span class="badge-tag badge-new">New</span>
+                            <div class="product-actions">
+                                <div><i class="fa-regular fa-heart"></i></div>
+                                <div><i class="fa fa-bag-shopping"></i></div>
+                                <div><i class="fa fa-eye"></i></div>
+                            </div>
+                            <img src="images/kurthis.jpg" class="product-img">
+                        </div>
+                        <p class="text-muted mt-2 mb-0">Women</p>
+                        <h5 class="fw-bold">Kurtis, Tunics & Tops</h5>
+                        <p class="text-success fw-bold">$280 <span class="text-muted text-decoration-line-through">$350</span></p>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 4 -->
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <div class="product-actions">
+                                <div><i class="fa-regular fa-heart"></i></div>
+                                <div><i class="fa fa-bag-shopping"></i></div>
+                                <div><i class="fa fa-eye"></i></div>
+                            </div>
+                            <img src="images/round_neck.jpg" class="product-img">
+                        </div>
+                        <p class="text-muted mt-2 mb-0">Men</p>
+                        <h5 class="fw-bold">Round Neck T-Shirt</h5>
+                        <p class="text-success fw-bold">$120 <span class="text-muted text-decoration-line-through">$150</span></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <div class="arrow-btn"><i class="fa fa-arrow-left"></i></div>
+                <div class="arrow-btn"><i class="fa fa-arrow-right"></i></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ⭐⭐⭐ TOP BRAND DEALS SECTION ⭐⭐⭐ -->
+  <!-- TOP BRAND DEALS -->
+<section class="brand-deals-section container">
+    <div class="text-center mb-4">
+        <h2 class="brand-title">Top Brand Deals</h2>
+        <p class="text-muted">Grab your favourite brands at unbelievable discounts</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Brand 1 -->
+        <div class="col-md-2 col-6">
+            <div class="brand-card">
+                <img src="https://i.imgur.com/VQKQF0E.png" class="brand-logo">
+                <p class="brand-discount">Upto 60% Off</p>
+            </div>
+        </div>
+
+        <!-- Brand 2 -->
+        <div class="col-md-2 col-6">
+            <div class="brand-card">
+                <img src="https://i.imgur.com/0bWf6dY.png" class="brand-logo">
+                <p class="brand-discount">Upto 50% Off</p>
+            </div>
+        </div>
+
+        <!-- Brand 3 -->
+        <div class="col-md-2 col-6">
+            <div class="brand-card">
+                <img src="https://i.imgur.com/X4BbuoD.png" class="brand-logo">
+                <p class="brand-discount">Upto 40% Off</p>
+            </div>
+        </div>
+
+        <!-- Brand 4 -->
+        <div class="col-md-2 col-6">
+            <div class="brand-card">
+                <img src="https://i.imgur.com/8xTu8Q4.png" class="brand-logo">
+                <p class="brand-discount">Upto 60% Off</p>
+            </div>
+        </div>
+
+        <!-- Brand 5 -->
+        <div class="col-md-2 col-6">
+            <div class="brand-card">
+                <img src="https://i.imgur.com/IBlYd9M.png" class="brand-logo">
+                <p class="brand-discount">Upto 45% Off</p>
+            </div>
+        </div>
+
+        <!-- Brand 6 -->
+        <div class="col-md-2 col-6">
+            <div class="brand-card">
+                <img src="https://i.imgur.com/Fyc3tWo.png" class="brand-logo">
+                <p class="brand-discount">Upto 55% Off</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="py-5">
+        <div class="container text-center">
+
+            <h1 class="new-arrivals-title">Trending Collection</h1>
+            <p class="text-muted">Checkout the most promising product bought by buyers</p>
+
+        
+            <div class="row g-4">
+
+                <!-- PRODUCT 1 -->
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <span class="badge-tag">40%</span>
+                            <div class="product-actions">
+                                <div><i class="fa-regular fa-heart"></i></div>
+                                <div><i class="fa fa-bag-shopping"></i></div>
+                                <div><i class="fa fa-eye"></i></div>
+                            </div>
+                           <img src="images/kurthi_sleev.jpg" class="product-img">
+                        </div>
+                        <p class="text-muted mt-2 mb-0">Kids</p>
+                        <h5 class="fw-bold">Yellow T-Shirt</h5>
+                        <p class="text-success fw-bold">$180 <span class="text-muted text-decoration-line-through">$300</span></p>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 2 -->
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <div class="product-actions">
+                                <div><i class="fa-regular fa-heart"></i></div>
+                                <div><i class="fa fa-bag-shopping"></i></div>
+                                <div><i class="fa fa-eye"></i></div>
+                            </div>
+                           <img src="images/silk_saree.jpg" class="product-img">
+                        </div>
+                        <p class="text-muted mt-2 mb-0">Women</p>
+                        <h5 class="fw-bold">Ethnic Kurti</h5>
+                        <p class="text-success fw-bold">$220 <span class="text-muted text-decoration-line-through">$250</span></p>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 3 -->
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <span class="badge-tag badge-new">New</span>
+                            <div class="product-actions">
+                                <div><i class="fa-regular fa-heart"></i></div>
+                                <div><i class="fa fa-bag-shopping"></i></div>
+                                <div><i class="fa fa-eye"></i></div>
+                            </div>
+                            <img src="images/jacket.jpg" class="product-img">
+                        </div>
+                        <p class="text-muted mt-2 mb-0">Women</p>
+                        <h5 class="fw-bold">Kurtis, Tunics & Tops</h5>
+                        <p class="text-success fw-bold">$280 <span class="text-muted text-decoration-line-through">$350</span></p>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 4 -->
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <div class="product-actions">
+                                <div><i class="fa-regular fa-heart"></i></div>
+                                <div><i class="fa fa-bag-shopping"></i></div>
+                                <div><i class="fa fa-eye"></i></div>
+                            </div>
+                            <img src="images/jacket1.jpg" class="product-img">
+                        </div>
+                        <p class="text-muted mt-2 mb-0">Men</p>
+                        <h5 class="fw-bold">Round Neck T-Shirt</h5>
+                        <p class="text-success fw-bold">$120 <span class="text-muted text-decoration-line-through">$150</span></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <div class="arrow-btn"><i class="fa fa-arrow-left"></i></div>
+                <div class="arrow-btn"><i class="fa fa-arrow-right"></i></div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ⭐⭐⭐ REVIEWS SECTION ⭐⭐⭐ -->
+<section class="reviews-section py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold" style="font-size:48px;">Reviews</h2>
+        <p class="text-muted">This is what our customers have to say</p>
+
+        <div class="review-card d-flex align-items-center justify-content-center mt-5 p-4" style="background:white; border-radius:25px; box-shadow:0 6px 20px rgba(0,0,0,0.1);">
+
+            <div class="col-md-3 text-center">
+                <img src="images/review.jpg" class="product-img">
+            </div>
+
+            <div class="col-md-7 text-start px-4">
+                <p class="text-muted" style="font-size:16px;">
+                    There are many variations of passages of Lorem Ipsum available, but the majority have
+                    suffered alteration in some form, by injected humour, or randomised words which don't
+                    look even slightly believable. If you are going to use a passage of Lorem Ipsum.
+                </p>
+                <h5 class="fw-bold mt-3">Sameer Jain</h5>
+            </div>
+
+            <div class="col-md-2 text-center">
+                <button class="arrow-btn me-2"><i class="fa fa-arrow-left"></i></button>
+                <button class="arrow-btn"><i class="fa fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="newsletter py-5 text-center">
+<div class="container">
+<img src="https://i.imgur.com/8QZQ9nN.png" width="140" class="mb-3" />
+
+
+<h2 class="fw-bold" style="font-size:32px;">Subscribe Newsletter</h2>
+<p class="text-muted mb-4">Subscribe to our email and get updates right in your inbox</p>
+
+
+<div class="newsletter-box mx-auto d-flex align-items-center p-3" style="max-width:650px; background:#f5f5f5; border-radius:60px;">
+<input type="email" placeholder="Enter Your Email" class="form-control border-0 shadow-none bg-transparent" />
+<button class="send-btn ms-3"><i class="fa fa-paper-plane"></i></button>
+</div>
+
+
+<div class="social-icons mt-4">
+<button class="social-btn"><i class="fa fa-facebook"></i></button>
+<button class="social-btn"><i class="fa fa-instagram"></i></button>
+<button class="social-btn"><i class="fa fa-twitter"></i></button>
+</div>
+</div>
+</section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // SEARCH BAR ANIMATION
+        document.getElementById("search-icon").addEventListener("click", function () {
+            let input = document.getElementById("search-input");
+            if (input.style.width === "200px") {
+                input.style.width = "0";
+                input.style.opacity = "0";
+            } else {
+                input.style.width = "200px";
+                input.style.opacity = "1";
+                input.focus();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
